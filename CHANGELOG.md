@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.0] - 2026-12-02
+Controle por gestos da mão pela webcam.
+### Adicionado
+- Botão "Ativar câmera" (ou tecla C) com rastreamento da mão via MediaPipe Hand Landmarker, 100% no navegador.
+- Esqueleto da mão desenhado sobre o vídeo espelhado.
+- Posição horizontal da mão escolhe o acorde (7 zonas), com 150 ms de estabilidade antes de trocar.
+- Pinça (polegar + indicador) dispara e solta o acorde, com histerese para não piscar.
+- Altura da mão controla o filtro.
+- Suavização das coordenadas com filtro One Euro.
+### Alterado
+- Onda sonora com ganho automático, visível mesmo em volumes baixos.
+
 ## [1.0.0] - 2026-12-02
 Primeira versão completa: instrumento por mouse, toque e teclado.
 ### Adicionado

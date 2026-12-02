@@ -62,4 +62,49 @@ $('start').addEventListener('click', async () => {
   initPointer(padsEl, handle);
   initKeyboard(handle);
   initScope($('scope'));
+  window.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'c' && !e.repeat && !['INPUT', 'SELECT'].includes(e.target.tagName)) toggleCamera();
+  });
 });
+
+// v2: câmera e gestos (o módulo só é baixado quando a câmera é ativada)
+let camOn = false, camModule = null;
+const zoneEls = [...document.querySelectorAll('.zones span')];
+function showZone(z) {
+  zoneEls.forEach((el, i) => el.classList.toggle('on', i === z));
+  padsEl.querySelectorAll('.pad').forEach((p) => p.classList.toggle('zone', Number(p.dataset.degree) === z));
+}
+const camStatus = (msg) => { $('camStatus').textContent = msg; };
+
+async function toggleCamera() {
+  const btn = $('camBtn');
+  if (camOn) {
+    camModule?.stopCamera($('camVideo'));
+    showZone(null);
+    camOn = false;
+    btn.textContent = 'Ativar câmera';
+    btn.setAttribute('aria-pressed', 'false');
+    $('camWrap').hidden = true;
+    return;
+  }
+  camOn = true;
+  btn.textContent = 'Desativar câmera';
+  btn.setAttribute('aria-pressed', 'true');
+  $('camWrap').hidden = false;
+  try {
+    camModule ??= await import('./input/camera.js');
+    await camModule.startCamera({
+      video: $('camVideo'), overlay: $('camOverlay'),
+      emit: handle, onZone: showZone, onStatus: camStatus,
+    });
+  } catch (err) {
+    console.error(err);
+    camStatus(err.name === 'NotAllowedError'
+      ? 'Acesso à câmera negado. Libere nas permissões do navegador.'
+      : 'Não foi possível iniciar a câmera neste navegador.');
+    camOn = false;
+    btn.textContent = 'Ativar câmera';
+    btn.setAttribute('aria-pressed', 'false');
+  }
+}
+$('camBtn').addEventListener('click', toggleCamera);

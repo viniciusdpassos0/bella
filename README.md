@@ -11,6 +11,14 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 - Mova o cursor na vertical para abrir e fechar o filtro e na horizontal para mudar o reverb.
 - Escolha tom, escala, oitava (Z / X) e timbre (Q, W, E). As escolhas ficam salvas no navegador.
 
+### Modo câmera (v2)
+
+- Clique em **Ativar câmera** (ou tecla **C**) e permita o acesso.
+- Mova a mão para os lados para escolher o acorde.
+- Junte polegar e indicador (pinça) para tocar; abra para soltar.
+- Suba e desça a mão para abrir e fechar o filtro.
+- O vídeo é processado só no seu navegador; nenhuma imagem sai do computador.
+
 ## Rodar localmente
 
 ```bash
@@ -33,9 +41,9 @@ src/
 ├── input/
 │   ├── pointer.js   # mouse e toque
 │   ├── keyboard.js  # teclas 1 a 7
-│   └── camera.js    # v2
+│   └── camera.js    # mão via MediaPipe
 └── utils/
-    └── oneEuro.js   # v2
+    └── oneEuro.js   # suavização dos pontos
 ```
 
 ## Roadmap
