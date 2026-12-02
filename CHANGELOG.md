@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1] - 2026-12-02
+### Corrigido
+- CSS agora é empacotado pelo Vite com hash no nome, evitando que o navegador use uma versão antiga em cache.
+
 ## [0.2.0] - 2026-12-02
 ### Adicionado
 - Escolha de tom (12 notas) e escala (maior e menor).

@@ -1,3 +1,4 @@
+import './style.css';
 import { start } from './audio/engine.js';
 import { DEGREE_LABELS, NOTE_NAMES, SCALE_NAMES, chordFromDegree, chordName } from './audio/theory.js';
 import { PRESETS } from './audio/presets.js';
