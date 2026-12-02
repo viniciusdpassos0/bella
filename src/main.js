@@ -1,6 +1,6 @@
 import './style.css';
 import { start } from './audio/engine.js';
-import { DEGREE_LABELS, NOTE_NAMES, SCALE_NAMES, chordFromDegree, chordName } from './audio/theory.js';
+import { DEGREE_LABELS, NOTE_NAMES, SCALE_NAMES, chordFromDegree, chordName, melodyNote, noteName } from './audio/theory.js';
 import { PRESETS } from './audio/presets.js';
 import { handle, state, onChange } from './mapper.js';
 import { initPointer } from './input/pointer.js';
@@ -96,6 +96,16 @@ async function toggleCamera() {
     await camModule.startCamera({
       video: $('camVideo'), overlay: $('camOverlay'),
       emit: handle, onZone: showZone, onStatus: camStatus,
+      onMode: (dual) => {
+        $('camView').classList.toggle('dual', dual);
+        camStatus(dual
+          ? 'Duas mãos: esquerda escolhe e toca o acorde, direita toca a melodia (altura = nota, lados = reverb).'
+          : 'Uma mão: lados escolhem o acorde, pinça toca, altura controla o filtro.');
+      },
+      onNote: (step) => {
+        $('melodyNote').textContent = step === null ? '' : noteName(melodyNote(step, state));
+        $('melodyNote').hidden = step === null;
+      },
     });
   } catch (err) {
     console.error(err);

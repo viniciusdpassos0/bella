@@ -32,3 +32,13 @@ export function chordName(notes) {
   const q = third === 4 ? '' : fifth === 6 ? '°' : 'm';
   return NOTE_NAMES[r % 12] + QUALITY[q];
 }
+
+// Nota da melodia (passo 0 a 7 = uma oitava da escala), uma oitava acima dos acordes
+export function melodyNote(step, { key = 0, octave = 4, scale = 'major' } = {}) {
+  const root = 12 * (octave + 2) + key;
+  return root + SCALES[scale][step % 7] + 12 * Math.floor(step / 7);
+}
+
+export function noteName(midi) {
+  return NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
+}

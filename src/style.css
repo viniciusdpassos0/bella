@@ -1,4 +1,4 @@
-:root { color-scheme: dark; font-family: system-ui, sans-serif; --accent: #7c5cff; --line: #2a2e38; --card: #1b1e26; }
+:root { --accent2: #ffc857; color-scheme: dark; font-family: system-ui, sans-serif; --accent: #7c5cff; --line: #2a2e38; --card: #1b1e26; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111318; color: #eee; }
 main { text-align: center; padding: 2rem; max-width: 860px; }
 .sub, .hint { color: #9aa0aa; }
@@ -37,3 +37,12 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); o
 .zones span:last-child { border-right: 0; }
 .zones span.on { background: rgba(124,92,255,.18); }
 .pad.zone { border-color: var(--accent); }
+
+/* v3: modo duas mãos */
+.cam-view.dual .zones { right: 50%; }
+.melody-zone { display: none; position: absolute; top: 0; bottom: 0; left: 50%; right: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255,200,87,.06) 0 12.5%, transparent 12.5% 25%);
+  border-left: 2px solid rgba(255,200,87,.5); }
+.cam-view.dual .melody-zone { display: block; }
+.melody-note { position: absolute; top: .6rem; right: .6rem; padding: .25rem .6rem; border-radius: 999px;
+  background: var(--accent2); color: #111; font-weight: 600; font-size: .9rem; }

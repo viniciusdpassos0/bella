@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0-alpha.1] - 2026-12-02
+Primeira parte da v3: controle com as duas mãos.
+### Adicionado
+- Rastreamento de até 2 mãos. A esquerda e a direita são definidas pela posição na tela.
+- Mão esquerda: acordes em 7 zonas na metade esquerda, pinça toca, altura controla o filtro.
+- Mão direita: altura escolhe a nota da melodia (uma oitava da escala), pinça toca, lados controlam o reverb.
+- Voz solista com glide entre notas, uma oitava acima dos acordes.
+- Nome da nota da melodia exibido sobre o vídeo.
+### Alterado
+- Tolerância de 250 ms quando a mão some por um instante, para o som não cortar.
+
 ## [2.0.0] - 2026-12-02
 Controle por gestos da mão pela webcam.
 ### Adicionado

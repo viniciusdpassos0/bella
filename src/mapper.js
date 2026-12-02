@@ -1,5 +1,5 @@
 import * as engine from './audio/engine.js';
-import { chordFromDegree } from './audio/theory.js';
+import { chordFromDegree, melodyNote } from './audio/theory.js';
 
 // Traduz intenções neutras da entrada em comandos de áudio
 const SAVE_KEY = 'bella:prefs';
@@ -38,6 +38,12 @@ export function handle(intent) {
       state.held.delete(intent.degree);
       break;
     }
+    case 'noteOn':
+      engine.leadOn(melodyNote(intent.step, state)); break;
+    case 'noteGlide':
+      engine.leadGlide(melodyNote(intent.step, state)); break;
+    case 'noteOff':
+      engine.leadOff(); break;
     case 'expression':
       if (intent.y !== undefined) engine.setFilter(intent.y);
       if (intent.x !== undefined) engine.setReverb(intent.x);

@@ -17,6 +17,7 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 - Mova a mão para os lados para escolher o acorde.
 - Junte polegar e indicador (pinça) para tocar; abra para soltar.
 - Suba e desça a mão para abrir e fechar o filtro.
+- **Duas mãos:** a esquerda escolhe e toca o acorde; a direita toca a melodia (altura = nota, lados = reverb).
 - O vídeo é processado só no seu navegador; nenhuma imagem sai do computador.
 
 ## Rodar localmente

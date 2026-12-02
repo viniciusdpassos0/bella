@@ -2,7 +2,7 @@ import * as Tone from 'tone';
 import { PRESETS } from './presets.js';
 
 // O engine só recebe comandos; não sabe de onde vem a entrada
-let synth, filter, reverb, waveform;
+let synth, filter, reverb, waveform, lead;
 
 export async function start(preset = 'pad') {
   await Tone.start();
@@ -12,6 +12,15 @@ export async function start(preset = 'pad') {
   reverb = new Tone.Reverb({ decay: 4, wet: 0.25 }).connect(limiter);
   filter = new Tone.Filter(1200, 'lowpass').connect(reverb);
   setTimbre(preset);
+
+  // Voz solista (melodia da mão direita), com glide entre notas
+  lead = new Tone.MonoSynth({
+    oscillator: { type: 'fattriangle', count: 2, spread: 12 },
+    envelope: { attack: 0.03, decay: 0.2, sustain: 0.8, release: 0.6 },
+    filterEnvelope: { attack: 0.02, decay: 0.3, sustain: 0.6, baseFrequency: 600, octaves: 3 },
+    portamento: 0.06,
+  }).connect(reverb);
+  lead.volume.value = -14;
 }
 
 export function setTimbre(name) {
@@ -28,7 +37,11 @@ const toFreq = (midi) => Tone.Frequency(midi, 'midi').toFrequency();
 
 export function noteOn(notes) { synth?.triggerAttack(notes.map(toFreq)); }
 export function noteOff(notes) { synth?.triggerRelease(notes.map(toFreq)); }
-export function allOff() { synth?.releaseAll(); }
+export function allOff() { synth?.releaseAll(); lead?.triggerRelease(); }
+
+export function leadOn(midi) { lead?.triggerAttack(toFreq(midi)); }
+export function leadGlide(midi) { lead?.setNote(toFreq(midi)); }
+export function leadOff() { lead?.triggerRelease(); }
 
 // y de 0 a 1 -> 200 Hz a 8000 Hz em escala exponencial
 export function setFilter(value) {

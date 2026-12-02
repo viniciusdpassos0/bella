@@ -28,10 +28,12 @@
       </section>
 
       <section id="camWrap" class="cam" hidden>
-        <div class="cam-view">
+        <div class="cam-view" id="camView">
           <video id="camVideo" playsinline muted></video>
           <canvas id="camOverlay" aria-hidden="true"></canvas>
           <div class="zones" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="melody-zone" aria-hidden="true"></div>
+          <div id="melodyNote" class="melody-note" aria-live="polite" hidden></div>
         </div>
         <p id="camStatus" class="hint" aria-live="polite"></p>
       </section>
