@@ -76,7 +76,8 @@ export async function startCamera({ video, overlay, emit, onZone, onNote, onMode
     // Mede cada mão: centro (espelhado) e pinça
     const hands = (res.landmarks || []).map((lm) => {
       const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
-      return { lm, x: 1 - (lm[0].x + lm[9].x) / 2, y: (lm[0].y + lm[9].y) / 2, ratio: d(4, 8) / Math.max(d(0, 9), 1e-3) };
+      // Posição = ponto da pinça (meio entre polegar e indicador), que é onde o usuário "aponta"
+      return { lm, x: 1 - (lm[4].x + lm[8].x) / 2, y: (lm[4].y + lm[8].y) / 2, ratio: d(4, 8) / Math.max(d(0, 9), 1e-3) };
     }).sort((a, b) => a.x - b.x); // da esquerda para a direita na tela
 
     // Uma mão ou duas: decide pela posição na tela (mais confiável que o rótulo do modelo)
@@ -150,6 +151,10 @@ function drawHand(ctx, hand, w, h, pinched, melody = false) {
     ctx.lineTo(hand[b].x * w, hand[b].y * h);
   }
   ctx.stroke();
+  // marcador no ponto que decide a zona/nota
+  const px = (hand[4].x + hand[8].x) / 2 * w, py = (hand[4].y + hand[8].y) / 2 * h;
+  ctx.strokeStyle = accent; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.stroke();
   hand.forEach((p, i) => {
     const tip = i === 4 || i === 8;
     ctx.fillStyle = tip ? (pinched ? accent : '#fff') : 'rgba(255,255,255,.8)';

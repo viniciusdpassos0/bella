@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.0.0-alpha.2] - 2026-12-02
+### Corrigido
+- Zona do acorde, nota da melodia e controles agora seguem o ponto da pinça (entre polegar e indicador), não o centro da palma. Um círculo marca esse ponto no vídeo.
+
 ## [3.0.0-alpha.1] - 2026-12-02
 Primeira parte da v3: controle com as duas mãos.
 ### Adicionado
