@@ -16,8 +16,12 @@ export function initPointer(padsEl, emit) {
   padsEl.addEventListener('pointerup', release);
   padsEl.addEventListener('pointercancel', release);
 
-  // Eixo Y da janela: em cima brilhante, embaixo abafado
+  // Y: em cima brilhante, embaixo abafado. X: mais à direita, mais reverb
   window.addEventListener('pointermove', (e) => {
-    emit({ type: 'expression', y: 1 - e.clientY / window.innerHeight });
+    emit({
+      type: 'expression',
+      x: e.clientX / window.innerWidth,
+      y: 1 - e.clientY / window.innerHeight,
+    });
   });
 }

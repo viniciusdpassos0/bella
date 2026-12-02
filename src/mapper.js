@@ -2,7 +2,16 @@ import * as engine from './audio/engine.js';
 import { chordFromDegree } from './audio/theory.js';
 
 // Traduz intenções neutras da entrada em comandos de áudio
-const state = { root: 60, scale: 'major', held: new Map() };
+export const state = { key: 0, scale: 'major', octave: 4, timbre: 'pad', held: new Map() };
+const listeners = new Set();
+export const onChange = (fn) => listeners.add(fn);
+const notify = () => listeners.forEach((fn) => fn(state));
+
+function releaseAll() {
+  state.held.forEach((notes) => engine.noteOff(notes));
+  state.held.clear();
+  engine.allOff();
+}
 
 export function handle(intent) {
   switch (intent.type) {
@@ -22,6 +31,20 @@ export function handle(intent) {
     }
     case 'expression':
       if (intent.y !== undefined) engine.setFilter(intent.y);
+      if (intent.x !== undefined) engine.setReverb(intent.x);
       break;
+    case 'setKey':
+      releaseAll(); state.key = intent.value; notify(); break;
+    case 'setScale':
+      releaseAll(); state.scale = intent.value; notify(); break;
+    case 'octave':
+      releaseAll();
+      state.octave = Math.min(6, Math.max(2, state.octave + intent.delta));
+      notify(); break;
+    case 'setTimbre':
+      state.held.clear();
+      state.timbre = intent.value;
+      engine.setTimbre(intent.value);
+      notify(); break;
   }
 }

@@ -9,9 +9,26 @@
   <body>
     <main>
       <h1>Bella</h1>
-      <p class="sub">Toque acordes com o mouse, toque ou teclas 1 a 7.</p>
+      <p class="sub">Toque com mouse, toque ou teclas 1 a 7. Mova o cursor: vertical abre o filtro, horizontal aumenta o reverb.</p>
       <button id="start" class="start">Iniciar áudio</button>
+
+      <section id="controls" class="controls" hidden>
+        <label>Tom
+          <select id="key"></select>
+        </label>
+        <label>Escala
+          <select id="scale"></select>
+        </label>
+        <div class="octave" role="group" aria-label="Oitava">
+          <button id="octDown" aria-label="Oitava abaixo (Z)">−</button>
+          <span id="octLabel" aria-live="polite">Oitava 4</span>
+          <button id="octUp" aria-label="Oitava acima (X)">+</button>
+        </div>
+        <div id="timbres" class="timbres" role="radiogroup" aria-label="Timbre"></div>
+      </section>
+
       <div id="pads" class="pads" aria-label="Pad de acordes"></div>
+      <p class="hint">Atalhos: 1–7 acordes · Z / X oitava · Q W E timbres</p>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

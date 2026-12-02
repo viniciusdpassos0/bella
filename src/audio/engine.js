@@ -1,27 +1,39 @@
 import * as Tone from 'tone';
+import { PRESETS } from './presets.js';
 
 // O engine só recebe comandos; não sabe de onde vem a entrada
-let synth, filter;
+let synth, filter, reverb;
 
-export async function start() {
+export async function start(preset = 'pad') {
   await Tone.start();
   const limiter = new Tone.Limiter(-1).toDestination();
-  const reverb = new Tone.Reverb({ decay: 3, wet: 0.25 }).connect(limiter);
+  reverb = new Tone.Reverb({ decay: 4, wet: 0.25 }).connect(limiter);
   filter = new Tone.Filter(1200, 'lowpass').connect(reverb);
-  synth = new Tone.PolySynth(Tone.Synth, {
-    oscillator: { type: 'triangle' },
-    envelope: { attack: 0.05, decay: 0.2, sustain: 0.7, release: 1.2 },
-  }).connect(filter);
-  synth.volume.value = -10;
+  setTimbre(preset);
+}
+
+export function setTimbre(name) {
+  if (!filter) return;
+  const old = synth;
+  synth = PRESETS[name].create().connect(filter);
+  if (old) {
+    old.releaseAll();
+    setTimeout(() => old.dispose(), 3000); // deixa o release terminar
+  }
 }
 
 const toFreq = (midi) => Tone.Frequency(midi, 'midi').toFrequency();
 
 export function noteOn(notes) { synth?.triggerAttack(notes.map(toFreq)); }
 export function noteOff(notes) { synth?.triggerRelease(notes.map(toFreq)); }
+export function allOff() { synth?.releaseAll(); }
 
-// value de 0 a 1 -> 200 Hz a 8000 Hz em escala exponencial
+// y de 0 a 1 -> 200 Hz a 8000 Hz em escala exponencial
 export function setFilter(value) {
-  if (!filter) return;
-  filter.frequency.rampTo(200 * Math.pow(40, value), 0.05);
+  filter?.frequency.rampTo(200 * Math.pow(40, value), 0.05);
+}
+
+// x de 0 a 1 -> reverb de 5% a 70%
+export function setReverb(value) {
+  reverb?.wet.rampTo(0.05 + value * 0.65, 0.1);
 }

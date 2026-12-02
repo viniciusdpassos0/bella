@@ -8,7 +8,8 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 
 - Clique em **Iniciar áudio**.
 - Clique, toque ou use as teclas **1 a 7** para tocar os acordes.
-- Mova o cursor para cima e para baixo para abrir e fechar o filtro.
+- Mova o cursor na vertical para abrir e fechar o filtro e na horizontal para mudar o reverb.
+- Escolha tom, escala, oitava (Z / X) e timbre (Q, W, E).
 
 ## Rodar localmente
 
@@ -25,6 +26,7 @@ src/
 ├── mapper.js        # intenções de entrada -> comandos de áudio
 ├── audio/
 │   ├── engine.js    # síntese (Tone.js) e efeitos
+│   ├── presets.js   # timbres
 │   └── theory.js    # escalas e acordes em notas MIDI
 ├── input/
 │   ├── pointer.js   # mouse e toque

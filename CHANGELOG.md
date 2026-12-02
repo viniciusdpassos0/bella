@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] - 2026-12-02
+### Adicionado
+- Escolha de tom (12 notas) e escala (maior e menor).
+- Troca de oitava (2 a 6) pelos botões ou teclas Z e X.
+- 3 timbres: Pad suave, Synth clássico e Teclado elétrico (teclas Q, W e E).
+- Eixo X do cursor controla o reverb.
+- Nome do acorde em cada pad (ex.: Lám) e layout em 2 linhas no celular.
+
 ## [0.1.0] - 2026-12-02
 ### Adicionado
 - Setup inicial com Vite e Tone.js.
