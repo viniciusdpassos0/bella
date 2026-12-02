@@ -9,7 +9,7 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 - Clique em **Iniciar áudio**.
 - Clique, toque ou use as teclas **1 a 7** para tocar os acordes.
 - Mova o cursor na vertical para abrir e fechar o filtro e na horizontal para mudar o reverb.
-- Escolha tom, escala, oitava (Z / X) e timbre (Q, W, E).
+- Escolha tom, escala, oitava (Z / X) e timbre (Q, W, E). As escolhas ficam salvas no navegador.
 
 ## Rodar localmente
 
@@ -28,6 +28,8 @@ src/
 │   ├── engine.js    # síntese (Tone.js) e efeitos
 │   ├── presets.js   # timbres
 │   └── theory.js    # escalas e acordes em notas MIDI
+├── visual/
+│   └── scope.js     # onda sonora no canvas
 ├── input/
 │   ├── pointer.js   # mouse e toque
 │   ├── keyboard.js  # teclas 1 a 7

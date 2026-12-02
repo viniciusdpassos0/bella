@@ -2,10 +2,19 @@ import * as engine from './audio/engine.js';
 import { chordFromDegree } from './audio/theory.js';
 
 // Traduz intenções neutras da entrada em comandos de áudio
-export const state = { key: 0, scale: 'major', octave: 4, timbre: 'pad', held: new Map() };
+const SAVE_KEY = 'bella:prefs';
+function loadPrefs() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; }
+}
+function savePrefs() {
+  const { key, scale, octave, timbre } = state;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ key, scale, octave, timbre })); } catch {}
+}
+
+export const state = { key: 0, scale: 'major', octave: 4, timbre: 'pad', ...loadPrefs(), held: new Map() };
 const listeners = new Set();
 export const onChange = (fn) => listeners.add(fn);
-const notify = () => listeners.forEach((fn) => fn(state));
+const notify = () => { savePrefs(); listeners.forEach((fn) => fn(state)); };
 
 function releaseAll() {
   state.held.forEach((notes) => engine.noteOff(notes));

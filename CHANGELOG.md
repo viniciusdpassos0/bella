@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.0] - 2026-12-02
+Primeira versão completa: instrumento por mouse, toque e teclado.
+### Adicionado
+- Visualização da onda sonora em tempo real (canvas), mais lenta com movimento reduzido.
+- Tom, escala, oitava e timbre ficam salvos no navegador.
+
 ## [0.2.1] - 2026-12-02
 ### Corrigido
 - CSS agora é empacotado pelo Vite com hash no nome, evitando que o navegador use uma versão antiga em cache.

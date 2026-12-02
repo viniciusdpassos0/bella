@@ -5,6 +5,7 @@ import { PRESETS } from './audio/presets.js';
 import { handle, state, onChange } from './mapper.js';
 import { initPointer } from './input/pointer.js';
 import { initKeyboard } from './input/keyboard.js';
+import { initScope } from './visual/scope.js';
 
 const $ = (id) => document.getElementById(id);
 const padsEl = $('pads');
@@ -60,4 +61,5 @@ $('start').addEventListener('click', async () => {
   $('controls').hidden = false;
   initPointer(padsEl, handle);
   initKeyboard(handle);
+  initScope($('scope'));
 });
