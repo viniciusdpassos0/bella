@@ -1,2 +1,45 @@
-# bella
-Accessible browser synth — play chords with mouse, keyboard or hand gestures. Runs 100% client-side.
+# Bella
+
+Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão. 100% no navegador.
+
+**Demo:** https://viniciusdpassos0.github.io/bella/
+
+## Como usar
+
+- Clique em **Iniciar áudio**.
+- Clique, toque ou use as teclas **1 a 7** para tocar os acordes.
+- Mova o cursor para cima e para baixo para abrir e fechar o filtro.
+
+## Rodar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+## Estrutura
+
+```
+src/
+├── main.js          # inicialização
+├── mapper.js        # intenções de entrada -> comandos de áudio
+├── audio/
+│   ├── engine.js    # síntese (Tone.js) e efeitos
+│   └── theory.js    # escalas e acordes em notas MIDI
+├── input/
+│   ├── pointer.js   # mouse e toque
+│   ├── keyboard.js  # teclas 1 a 7
+│   └── camera.js    # v2
+└── utils/
+    └── oneEuro.js   # v2
+```
+
+## Roadmap
+
+- **v1.0** — mouse, toque e teclado
+- **v2.0** — gestos pela webcam (MediaPipe)
+- **v3.0** — duas mãos, loop station e Web MIDI
+
+## Licença
+
+MIT
