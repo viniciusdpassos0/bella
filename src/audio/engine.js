@@ -2,7 +2,7 @@ import * as Tone from 'tone';
 import { PRESETS } from './presets.js';
 
 // O engine só recebe comandos; não sabe de onde vem a entrada
-let synth, filter, reverb, waveform, lead;
+let synth, filter, reverb, waveform, lead, loopSynth, loopLead, currentPreset = 'pad';
 
 export async function start(preset = 'pad') {
   await Tone.start();
@@ -21,10 +21,16 @@ export async function start(preset = 'pad') {
     portamento: 0.06,
   }).connect(reverb);
   lead.volume.value = -14;
+
+  // Vozes separadas para o loop, para não cortar o que se toca ao vivo
+  loopSynth = PRESETS[currentPreset].create().connect(filter);
+  loopLead = new Tone.MonoSynth(lead.get()).connect(reverb);
+  loopLead.volume.value = -14;
 }
 
 export function setTimbre(name) {
   if (!filter) return;
+  currentPreset = name;
   const old = synth;
   synth = PRESETS[name].create().connect(filter);
   if (old) {
@@ -35,13 +41,17 @@ export function setTimbre(name) {
 
 const toFreq = (midi) => Tone.Frequency(midi, 'midi').toFrequency();
 
-export function noteOn(notes) { synth?.triggerAttack(notes.map(toFreq)); }
-export function noteOff(notes) { synth?.triggerRelease(notes.map(toFreq)); }
-export function allOff() { synth?.releaseAll(); lead?.triggerRelease(); }
+const pad = (loop) => (loop ? loopSynth : synth);
+const mono = (loop) => (loop ? loopLead : lead);
 
-export function leadOn(midi) { lead?.triggerAttack(toFreq(midi)); }
-export function leadGlide(midi) { lead?.setNote(toFreq(midi)); }
-export function leadOff() { lead?.triggerRelease(); }
+export function noteOn(notes, time, loop) { pad(loop)?.triggerAttack(notes.map(toFreq), time); }
+export function noteOff(notes, time, loop) { pad(loop)?.triggerRelease(notes.map(toFreq), time); }
+export function allOff() { synth?.releaseAll(); lead?.triggerRelease(); }
+export function loopOff() { loopSynth?.releaseAll(); loopLead?.triggerRelease(); }
+
+export function leadOn(midi, time, loop) { mono(loop)?.triggerAttack(toFreq(midi), time); }
+export function leadGlide(midi, time, loop) { mono(loop)?.setNote(toFreq(midi), time); }
+export function leadOff(time, loop) { mono(loop)?.triggerRelease(time); }
 
 // y de 0 a 1 -> 200 Hz a 8000 Hz em escala exponencial
 export function setFilter(value) {

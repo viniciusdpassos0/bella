@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.0.0-alpha.3] - 2026-12-02
+### Adicionado
+- Loop station: grava 4 compassos depois de 1 compasso de contagem e repete em loop.
+- Camadas (overdub): cada nova gravação soma por cima, alinhada ao loop. Desfazer camada (Backspace) e Limpar.
+- Metrônomo liga/desliga e BPM ajustável (50 a 200, padrão 90).
+- Grava acordes e melodia, vindos do mouse, teclado ou câmera. O loop toca em vozes separadas, sem cortar o que se toca ao vivo.
+- Atalho R para gravar.
+### Alterado
+- Workflow de deploy dividido em build e deploy: um re-run não duplica mais o pacote do site.
+
 ## [3.0.0-alpha.2] - 2026-12-02
 ### Corrigido
 - Zona do acorde, nota da melodia e controles agora seguem o ponto da pinça (entre polegar e indicador), não o centro da palma. Um círculo marca esse ponto no vídeo.

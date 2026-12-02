@@ -11,6 +11,12 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 - Mova o cursor na vertical para abrir e fechar o filtro e na horizontal para mudar o reverb.
 - Escolha tom, escala, oitava (Z / X) e timbre (Q, W, E). As escolhas ficam salvas no navegador.
 
+### Loop station (v3)
+
+- Ajuste o BPM e aperte **Gravar loop** (ou **R**). Depois de 1 compasso de contagem, grava 4 compassos.
+- O loop repete sozinho. Grave de novo para somar camadas; **Backspace** desfaz a última.
+- Funciona com mouse, teclado e câmera.
+
 ### Modo câmera (v2)
 
 - Clique em **Ativar câmera** (ou tecla **C**) e permita o acesso.
@@ -36,6 +42,7 @@ src/
 ├── audio/
 │   ├── engine.js    # síntese (Tone.js) e efeitos
 │   ├── presets.js   # timbres
+│   ├── looper.js    # loop station e metrônomo
 │   └── theory.js    # escalas e acordes em notas MIDI
 ├── visual/
 │   └── scope.js     # onda sonora no canvas

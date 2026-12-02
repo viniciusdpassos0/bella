@@ -38,9 +38,19 @@
         <p id="camStatus" class="hint" aria-live="polite"></p>
       </section>
 
+      <section id="looper" class="looper" hidden aria-label="Loop station">
+        <label>BPM <input id="bpm" type="number" min="50" max="200" value="90" /></label>
+        <button id="metroBtn" aria-pressed="true">Metrônomo</button>
+        <button id="recBtn" class="rec">Gravar loop</button>
+        <button id="undoBtn" disabled>Desfazer camada</button>
+        <button id="clearBtn" disabled>Limpar</button>
+        <span id="loopStatus" class="loop-status" aria-live="polite">Loop vazio</span>
+        <span id="beats" class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </section>
+
       <canvas id="scope" class="scope" aria-hidden="true"></canvas>
       <div id="pads" class="pads" aria-label="Pad de acordes"></div>
-      <p class="hint">Atalhos: 1–7 acordes · Z / X oitava · Q W E timbres · C câmera</p>
+      <p class="hint">Atalhos: 1–7 acordes · Z / X oitava · Q W E timbres · C câmera · R gravar loop · Backspace desfaz camada</p>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -1,5 +1,6 @@
 import * as engine from './audio/engine.js';
 import { chordFromDegree, melodyNote } from './audio/theory.js';
+import { capture } from './audio/looper.js';
 
 // Traduz intenções neutras da entrada em comandos de áudio
 const SAVE_KEY = 'bella:prefs';
@@ -29,21 +30,27 @@ export function handle(intent) {
       const notes = chordFromDegree(intent.degree, state);
       state.held.set(intent.degree, notes);
       engine.noteOn(notes);
+      capture({ voice: 'pad', kind: 'on', notes });
       break;
     }
     case 'chordOff': {
       const notes = state.held.get(intent.degree);
       if (!notes) return;
       engine.noteOff(notes);
+      capture({ voice: 'pad', kind: 'off', notes });
       state.held.delete(intent.degree);
       break;
     }
-    case 'noteOn':
-      engine.leadOn(melodyNote(intent.step, state)); break;
-    case 'noteGlide':
-      engine.leadGlide(melodyNote(intent.step, state)); break;
+    case 'noteOn': {
+      const m = melodyNote(intent.step, state);
+      engine.leadOn(m); capture({ voice: 'lead', kind: 'on', notes: [m] }); break;
+    }
+    case 'noteGlide': {
+      const m = melodyNote(intent.step, state);
+      engine.leadGlide(m); capture({ voice: 'lead', kind: 'glide', notes: [m] }); break;
+    }
     case 'noteOff':
-      engine.leadOff(); break;
+      engine.leadOff(); capture({ voice: 'lead', kind: 'off', notes: [0] }); break;
     case 'expression':
       if (intent.y !== undefined) engine.setFilter(intent.y);
       if (intent.x !== undefined) engine.setReverb(intent.x);

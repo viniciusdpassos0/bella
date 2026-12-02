@@ -6,6 +6,7 @@ import { handle, state, onChange } from './mapper.js';
 import { initPointer } from './input/pointer.js';
 import { initKeyboard } from './input/keyboard.js';
 import { initScope } from './visual/scope.js';
+import * as looper from './audio/looper.js';
 
 const $ = (id) => document.getElementById(id);
 const padsEl = $('pads');
@@ -62,8 +63,13 @@ $('start').addEventListener('click', async () => {
   initPointer(padsEl, handle);
   initKeyboard(handle);
   initScope($('scope'));
+  $('looper').hidden = false;
   window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'c' && !e.repeat && !['INPUT', 'SELECT'].includes(e.target.tagName)) toggleCamera();
+    if (e.repeat || ['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'c') toggleCamera();
+    else if (k === 'r') looper.record();
+    else if (e.key === 'Backspace') { e.preventDefault(); looper.undo(); }
   });
 });
 
@@ -118,3 +124,26 @@ async function toggleCamera() {
   }
 }
 $('camBtn').addEventListener('click', toggleCamera);
+
+// v3: loop station
+const LOOP_TEXT = {
+  idle: () => 'Loop vazio. Aperte Gravar (R): 1 compasso de contagem e 4 de gravação.',
+  countin: () => 'Contagem…',
+  recording: (s) => `Gravando · compasso ${s.bar} de 4`,
+  playing: (s) => `Tocando ${s.layers} camada${s.layers > 1 ? 's' : ''} · compasso ${s.bar}. Grave de novo para somar.`,
+};
+looper.init((s) => {
+  $('loopStatus').textContent = LOOP_TEXT[s.state](s);
+  $('recBtn').classList.toggle('on', s.state === 'recording' || s.state === 'countin');
+  $('recBtn').textContent = s.state === 'idle' ? 'Gravar loop' : s.state === 'playing' ? 'Gravar camada' : 'Gravando…';
+  $('undoBtn').disabled = $('clearBtn').disabled = s.layers === 0;
+  $('metroBtn').setAttribute('aria-pressed', String(s.metronome));
+  $('beats').classList.toggle('rec', s.state === 'recording' || s.state === 'countin');
+  [...$('beats').children].forEach((el, i) => el.classList.toggle('on', s.state !== 'idle' && i === s.beat - 1));
+});
+$('recBtn').onclick = () => looper.record();
+$('undoBtn').onclick = () => looper.undo();
+$('clearBtn').onclick = () => looper.clear();
+$('metroBtn').onclick = () => looper.setMetronome($('metroBtn').getAttribute('aria-pressed') !== 'true');
+$('bpm').onchange = (e) => looper.setBpm(Number(e.target.value));
+$('loopStatus').textContent = LOOP_TEXT.idle();
