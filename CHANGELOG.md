@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.0.0-alpha.5] - 2026-12-04
+### Corrigido
+- Modo violão: o acorde da mão esquerda agora é o da faixa roxa onde a mão está (estava invertido).
+
 ## [3.0.0-alpha.4] - 2026-12-04
 Modo violão (etapa 1): tocar como se fosse o instrumento.
 ### Adicionado

@@ -65,7 +65,7 @@ export async function startCamera({ video, overlay, emit, onZone, onNote, onMode
 
   // Modo violão:
   // - mão esquerda (lado esquerdo da tela) = braço do violão: posição escolhe o acorde
-  //   (perto do corpo = I, mais longe = graus seguintes)
+  //   (faixas da esquerda para a direita = I a VII, como os pads)
   // - mão direita = batida: o dedo indicador cruzando a linha da "boca" toca as cordas
   const STRUM_Y = 0.55, BAND = 0.025, MIN_SPEED = 0.6, COOLDOWN = 70;
   function guitarFrame(hands, now) {
@@ -79,7 +79,7 @@ export async function startCamera({ video, overlay, emit, onZone, onNote, onMode
 
     if (neckHand) {
       const x = left.fx.filter(neckHand.x, now);
-      const deg = Math.min(6, Math.max(0, Math.floor(((0.5 - x) / 0.5) * 7)));
+      const deg = Math.min(6, Math.max(0, Math.floor((x / 0.5) * 7))); // mesma ordem das faixas: esquerda = I
       const d = neck.update(deg, now);
       if (d !== left.playing) { left.playing = d; emit({ type: 'chordOn', degree: d }); onZone?.(d); }
       drawHand(ctx, neckHand.lm, W, H, false);

@@ -14,7 +14,7 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 ### Modo violão
 
 - Escolha **Violão** no seletor de instrumento.
-- Com câmera: mão esquerda estendida como no braço do violão (perto do corpo = acorde I, mais longe = graus seguintes); o indicador da mão direita cruzando a linha dourada faz a batida, para baixo ou para cima. Quanto mais rápido, mais forte.
+- Com câmera: mão esquerda estendida como no braço do violão (cada faixa roxa é um acorde, da esquerda para a direita, como os pads); o indicador da mão direita cruzando a linha dourada faz a batida, para baixo ou para cima. Quanto mais rápido, mais forte.
 - Sem câmera: escolha o acorde nos pads ou teclas 1–7 e toque com **Espaço** (para baixo) e **B** (para cima).
 
 ### Loop station (v3)
