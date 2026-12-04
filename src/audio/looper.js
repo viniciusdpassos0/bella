@@ -1,5 +1,6 @@
 import * as Tone from 'tone';
 import * as engine from './engine.js';
+import * as guitar from './guitar.js';
 
 // Loop station: grava 4 compassos (4/4) com contagem de 1 compasso e repete.
 // Cada gravação vira uma camada nova por cima das anteriores (overdub).
@@ -79,6 +80,7 @@ function finish() {
   // Fecha notas que ficaram presas no fim da gravação
   const open = new Map();
   for (const ev of rec.events) {
+    if (ev.voice === 'guitar') continue;
     const key = ev.voice === 'lead' ? 'lead' : ev.notes.join(',');
     if (ev.kind === 'on') open.set(key, ev); else if (ev.kind === 'off') open.delete(key);
   }
@@ -101,6 +103,7 @@ function finish() {
 }
 
 function play(ev, time) {
+  if (ev.voice === 'guitar') { guitar.strum(ev.notes, ev.dir, ev.vel, time, true); return; }
   if (ev.voice === 'lead') {
     if (ev.kind === 'on') engine.leadOn(ev.notes[0], time, true);
     else if (ev.kind === 'glide') engine.leadGlide(ev.notes[0], time, true);

@@ -38,7 +38,7 @@ function makeHand() {
   return { fx: new OneEuroFilter(), fy: new OneEuroFilter(), pinched: false, sel: stable(), playing: null, lastSeen: 0 };
 }
 
-export async function startCamera({ video, overlay, emit, onZone, onNote, onMode, onStatus }) {
+export async function startCamera({ video, overlay, emit, onZone, onNote, onMode, onStatus, getInstrument = () => 'pads', onStrum }) {
   onStatus?.('Carregando modelo da mão…');
   if (!landmarker) {
     const files = await FilesetResolver.forVisionTasks(WASM);
@@ -57,9 +57,55 @@ export async function startCamera({ video, overlay, emit, onZone, onNote, onMode
   const ctx = overlay.getContext('2d');
   const left = makeHand(), right = makeHand();
   let dual = false, lastVideoTime = -1;
+  const strummer = { prevY: null, prevT: 0, side: null, lastStrum: 0 };
+  const neck = stable();
 
   const releaseChord = () => { if (left.playing !== null) emit({ type: 'chordOff', degree: left.playing }); left.playing = null; };
   const releaseNote = () => { if (right.playing !== null) emit({ type: 'noteOff' }); right.playing = null; onNote?.(null); };
+
+  // Modo violão:
+  // - mão esquerda (lado esquerdo da tela) = braço do violão: posição escolhe o acorde
+  //   (perto do corpo = I, mais longe = graus seguintes)
+  // - mão direita = batida: o dedo indicador cruzando a linha da "boca" toca as cordas
+  const STRUM_Y = 0.55, BAND = 0.025, MIN_SPEED = 0.6, COOLDOWN = 70;
+  function guitarFrame(hands, now) {
+    const W = overlay.width, H = overlay.height;
+    const strumHand = hands.length === 2 ? hands[1] : hands[0];
+    const neckHand = hands.length === 2 ? hands[0] : null;
+
+    // Linha da batida (metade direita da tela espelhada = lado esquerdo do vídeo cru)
+    ctx.strokeStyle = 'rgba(255,200,87,.7)'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]);
+    ctx.beginPath(); ctx.moveTo(0, STRUM_Y * H); ctx.lineTo(W * 0.5, STRUM_Y * H); ctx.stroke(); ctx.setLineDash([]);
+
+    if (neckHand) {
+      const x = left.fx.filter(neckHand.x, now);
+      const deg = Math.min(6, Math.max(0, Math.floor(((0.5 - x) / 0.5) * 7)));
+      const d = neck.update(deg, now);
+      if (d !== left.playing) { left.playing = d; emit({ type: 'chordOn', degree: d }); onZone?.(d); }
+      drawHand(ctx, neckHand.lm, W, H, false);
+    }
+
+    if (!strumHand) { strummer.prevY = null; return; }
+    const tip = strumHand.lm[8];
+    const y = tip.y;
+    if (strummer.prevY !== null) {
+      const dt = Math.max((now - strummer.prevT) / 1000, 1e-3);
+      const speed = Math.abs(y - strummer.prevY) / dt; // alturas de tela por segundo
+      const was = strummer.prevY < STRUM_Y - BAND ? 'above' : strummer.prevY > STRUM_Y + BAND ? 'below' : strummer.side;
+      const is = y < STRUM_Y - BAND ? 'above' : y > STRUM_Y + BAND ? 'below' : was;
+      // Cruzou a linha entre dois quadros (mesmo que nenhum quadro caia exatamente nela)
+      if (was && is && was !== is && speed > MIN_SPEED && now - strummer.lastStrum > COOLDOWN) {
+        const dir = is === 'below' ? 'down' : 'up';
+        const vel = Math.min(1, (speed - MIN_SPEED) / 4 + 0.35);
+        emit({ type: 'strum', dir, vel });
+        onStrum?.(dir, vel);
+        strummer.lastStrum = now;
+      }
+      strummer.side = is;
+    }
+    strummer.prevY = y; strummer.prevT = now;
+    drawHand(ctx, strumHand.lm, W, H, false, true);
+  }
 
   running = true;
   const loop = () => {
@@ -79,6 +125,11 @@ export async function startCamera({ video, overlay, emit, onZone, onNote, onMode
       // Posição = ponto da pinça (meio entre polegar e indicador), que é onde o usuário "aponta"
       return { lm, x: 1 - (lm[4].x + lm[8].x) / 2, y: (lm[4].y + lm[8].y) / 2, ratio: d(4, 8) / Math.max(d(0, 9), 1e-3) };
     }).sort((a, b) => a.x - b.x); // da esquerda para a direita na tela
+
+    if (getInstrument() === 'guitar') {
+      guitarFrame(hands, now);
+      return;
+    }
 
     // Uma mão ou duas: decide pela posição na tela (mais confiável que o rótulo do modelo)
     const nowDual = hands.length === 2;

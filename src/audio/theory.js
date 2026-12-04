@@ -42,3 +42,22 @@ export function melodyNote(step, { key = 0, octave = 4, scale = 'major' } = {}) 
 export function noteName(midi) {
   return NOTE_NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
 }
+
+// Desenho de violão para um acorde: para cada corda, a casa mais baixa (0 a 4) que dá
+// uma nota do acorde. O baixo é a tônica na corda mais grave possível; cordas abaixo ficam abafadas.
+const OPEN = [40, 45, 50, 55, 59, 64];
+export function guitarVoicing(chordNotes) {
+  const pcs = chordNotes.map((n) => n % 12);
+  const root = pcs[0];
+  const fretFor = (open, want) => {
+    for (let f = 0; f <= 4; f++) if (want((open + f) % 12)) return open + f;
+    return null;
+  };
+  let bass = OPEN.findIndex((open, i) => i < 3 && fretFor(open, (pc) => pc === root) !== null);
+  if (bass < 0) bass = 0;
+  return OPEN.map((open, i) => {
+    if (i < bass) return null;
+    if (i === bass) return fretFor(open, (pc) => pc === root);
+    return fretFor(open, (pc) => pcs.includes(pc));
+  });
+}

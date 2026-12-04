@@ -2,7 +2,7 @@ import './style.css';
 import { start } from './audio/engine.js';
 import { DEGREE_LABELS, NOTE_NAMES, SCALE_NAMES, chordFromDegree, chordName, melodyNote, noteName } from './audio/theory.js';
 import { PRESETS } from './audio/presets.js';
-import { handle, state, onChange } from './mapper.js';
+import { handle, state, onChange, onGuitarChord } from './mapper.js';
 import { initPointer } from './input/pointer.js';
 import { initKeyboard } from './input/keyboard.js';
 import { initScope } from './visual/scope.js';
@@ -37,6 +37,10 @@ for (let degree = 0; degree < 7; degree++) {
 }
 
 function render(s) {
+  document.body.classList.toggle('guitar', s.instrument === 'guitar');
+  document.querySelectorAll('[data-inst]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.inst === s.instrument)));
+  $('guitarHint').hidden = s.instrument !== 'guitar';
+  queueMicrotask(() => showGuitarChord(s.instrument === 'guitar' ? s.guitarDegree : null));
   $('key').value = s.key;
   $('scale').value = s.scale;
   $('octLabel').textContent = `Oitava ${s.octave}`;
@@ -53,6 +57,11 @@ function render(s) {
   });
 }
 onChange(render);
+document.querySelectorAll('[data-inst]').forEach((b) => (b.onclick = () => handle({ type: 'setInstrument', value: b.dataset.inst })));
+function showGuitarChord(d) {
+  padsEl.querySelectorAll('.pad').forEach((p) => p.classList.toggle('selected', Number(p.dataset.degree) === d));
+}
+onGuitarChord(showGuitarChord);
 render(state);
 
 // O navegador só libera o áudio depois de uma ação do usuário
@@ -70,6 +79,11 @@ $('start').addEventListener('click', async () => {
     if (k === 'c') toggleCamera();
     else if (k === 'r') looper.record();
     else if (e.key === 'Backspace') { e.preventDefault(); looper.undo(); }
+    else if (state.instrument === 'guitar' && (e.key === ' ' || k === 'b')) {
+      e.preventDefault();
+      document.activeElement?.blur?.();
+      handle({ type: 'strum', dir: e.key === ' ' ? 'down' : 'up', vel: e.shiftKey ? 1 : 0.7 });
+    }
   });
 });
 
@@ -102,6 +116,8 @@ async function toggleCamera() {
     await camModule.startCamera({
       video: $('camVideo'), overlay: $('camOverlay'),
       emit: handle, onZone: showZone, onStatus: camStatus,
+      getInstrument: () => state.instrument,
+      onStrum: (dir) => { const f = $('strumFlash'); f.className = 'strum-flash'; void f.offsetWidth; f.className = 'strum-flash ' + dir; },
       onMode: (dual) => {
         $('camView').classList.toggle('dual', dual);
         camStatus(dual

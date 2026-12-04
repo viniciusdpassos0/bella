@@ -11,6 +11,12 @@ Sintetizador web acessível: toque acordes com mouse, teclado ou gestos da mão.
 - Mova o cursor na vertical para abrir e fechar o filtro e na horizontal para mudar o reverb.
 - Escolha tom, escala, oitava (Z / X) e timbre (Q, W, E). As escolhas ficam salvas no navegador.
 
+### Modo violão
+
+- Escolha **Violão** no seletor de instrumento.
+- Com câmera: mão esquerda estendida como no braço do violão (perto do corpo = acorde I, mais longe = graus seguintes); o indicador da mão direita cruzando a linha dourada faz a batida, para baixo ou para cima. Quanto mais rápido, mais forte.
+- Sem câmera: escolha o acorde nos pads ou teclas 1–7 e toque com **Espaço** (para baixo) e **B** (para cima).
+
 ### Loop station (v3)
 
 - Ajuste o BPM e aperte **Gravar loop** (ou **R**). Depois de 1 compasso de contagem, grava 4 compassos.
@@ -43,6 +49,7 @@ src/
 │   ├── engine.js    # síntese (Tone.js) e efeitos
 │   ├── presets.js   # timbres
 │   ├── looper.js    # loop station e metrônomo
+│   ├── guitar.js    # violão de 6 cordas
 │   └── theory.js    # escalas e acordes em notas MIDI
 ├── visual/
 │   └── scope.js     # onda sonora no canvas

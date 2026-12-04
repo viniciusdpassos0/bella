@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.0-alpha.4] - 2026-12-04
+Modo violão (etapa 1): tocar como se fosse o instrumento.
+### Adicionado
+- Seletor de instrumento: Pads ou Violão.
+- Som de violão com 6 cordas independentes (corda dedilhada, Karplus-Strong).
+- Acordes com desenhos reais de violão (ex.: Dó x32010, Sol 320003, Lá menor x02210), gerados para qualquer tom.
+- Batida pela câmera: o indicador da mão direita cruzando a linha dourada toca as cordas; para baixo vai do grave ao agudo, para cima do agudo ao grave.
+- A velocidade do movimento define a força e a rapidez do rasgado.
+- Mão esquerda no "braço": perto do corpo é o acorde I, mais longe os graus seguintes.
+- Sem câmera: escolha o acorde nos pads ou teclas 1-7 e toque com Espaço (para baixo) e B (para cima); Shift deixa a batida forte.
+- As batidas entram no loop station.
+
 ## [3.0.0-alpha.3] - 2026-12-02
 ### Adicionado
 - Loop station: grava 4 compassos depois de 1 compasso de contagem e repete em loop.

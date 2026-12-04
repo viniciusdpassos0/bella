@@ -1,5 +1,6 @@
 import * as engine from './audio/engine.js';
-import { chordFromDegree, melodyNote } from './audio/theory.js';
+import { chordFromDegree, melodyNote, guitarVoicing } from './audio/theory.js';
+import * as guitar from './audio/guitar.js';
 import { capture } from './audio/looper.js';
 
 // Traduz intenções neutras da entrada em comandos de áudio
@@ -8,13 +9,15 @@ function loadPrefs() {
   try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; }
 }
 function savePrefs() {
-  const { key, scale, octave, timbre } = state;
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ key, scale, octave, timbre })); } catch {}
+  const { key, scale, octave, timbre, instrument } = state;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ key, scale, octave, timbre, instrument })); } catch {}
 }
 
-export const state = { key: 0, scale: 'major', octave: 4, timbre: 'pad', ...loadPrefs(), held: new Map() };
+export const state = { key: 0, scale: 'major', octave: 4, timbre: 'pad', instrument: 'pads', ...loadPrefs(), held: new Map(), guitarDegree: 0 };
 const listeners = new Set();
 export const onChange = (fn) => listeners.add(fn);
+const chordListeners = new Set();
+export const onGuitarChord = (fn) => chordListeners.add(fn);
 const notify = () => { savePrefs(); listeners.forEach((fn) => fn(state)); };
 
 function releaseAll() {
@@ -24,7 +27,22 @@ function releaseAll() {
 }
 
 export function handle(intent) {
+  // No modo violão, os pads e teclas 1-7 só escolhem o acorde; quem toca é a batida
+  if (state.instrument === 'guitar' && intent.type === 'chordOn') {
+    state.guitarDegree = intent.degree; chordListeners.forEach((fn) => fn(intent.degree)); return;
+  }
+  if (state.instrument === 'guitar' && intent.type === 'chordOff') return;
   switch (intent.type) {
+    case 'strum': {
+      const voicing = guitarVoicing(chordFromDegree(state.guitarDegree, { ...state, octave: 3 }));
+      guitar.strum(voicing, intent.dir, intent.vel);
+      capture({ voice: 'guitar', kind: 'strum', notes: voicing, dir: intent.dir, vel: intent.vel });
+      break;
+    }
+    case 'mute':
+      guitar.mute(); break;
+    case 'setInstrument':
+      releaseAll(); state.instrument = intent.value; notify(); break;
     case 'chordOn': {
       if (state.held.has(intent.degree)) return;
       const notes = chordFromDegree(intent.degree, state);

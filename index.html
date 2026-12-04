@@ -12,6 +12,10 @@
       <button id="start" class="start">Iniciar áudio</button>
 
       <section id="controls" class="controls" hidden>
+        <div class="instrument" role="radiogroup" aria-label="Instrumento">
+          <button data-inst="pads" role="radio">Pads</button>
+          <button data-inst="guitar" role="radio">Violão</button>
+        </div>
         <label>Tom
           <select id="key"></select>
         </label>
@@ -34,6 +38,7 @@
           <div class="zones" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="melody-zone" aria-hidden="true"></div>
           <div id="melodyNote" class="melody-note" aria-live="polite" hidden></div>
+          <div id="strumFlash" class="strum-flash" aria-hidden="true"></div>
         </div>
         <p id="camStatus" class="hint" aria-live="polite"></p>
       </section>
@@ -50,6 +55,7 @@
 
       <canvas id="scope" class="scope" aria-hidden="true"></canvas>
       <div id="pads" class="pads" aria-label="Pad de acordes"></div>
+      <p id="guitarHint" class="hint" hidden>Violão: escolha o acorde (pads ou 1–7) e toque com <b>Espaço</b> (batida para baixo) e <b>B</b> (para cima). Na câmera: mão esquerda no braço, indicador da mão direita cruzando a linha dourada.</p>
       <p class="hint">Atalhos: 1–7 acordes · Z / X oitava · Q W E timbres · C câmera · R gravar loop · Backspace desfaz camada</p>
     </main>
     <script type="module" src="/src/main.js"></script>

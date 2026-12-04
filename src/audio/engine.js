@@ -1,5 +1,6 @@
 import * as Tone from 'tone';
 import { PRESETS } from './presets.js';
+import * as guitar from './guitar.js';
 
 // O engine só recebe comandos; não sabe de onde vem a entrada
 let synth, filter, reverb, waveform, lead, loopSynth, loopLead, currentPreset = 'pad';
@@ -10,6 +11,7 @@ export async function start(preset = 'pad') {
   waveform = new Tone.Waveform(1024);
   limiter.connect(waveform);
   reverb = new Tone.Reverb({ decay: 4, wet: 0.25 }).connect(limiter);
+  guitar.init(reverb);
   filter = new Tone.Filter(1200, 'lowpass').connect(reverb);
   setTimbre(preset);
 
